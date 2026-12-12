@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@source "../node_modules/streamdown/dist/*.js";
+
+:root {
+  --background: #f6f8fb;
+  --foreground: #16243f;
+  --muted: #5d6a80;
+  --border: #d5dde9;
+  --highlight: #f4e15b;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--border);
+  --color-highlight: var(--highlight);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --radius-lg: var(--radius);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.graph-paper {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.highlight-mark {
+  background-image: linear-gradient(transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+}
